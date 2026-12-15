@@ -1,0 +1,186 @@
+---
+title: "Boas práticas para abrir um chamado"
+description: "O que informar no chamado para o suporte da Kruzer entender e resolver mais rápido"
+icon: "list-check"
+---
+
+O suporte da Kruzer começa a investigar a partir do que está escrito no chamado. Quando faltam informações, a primeira resposta costuma ser uma pergunta, e o chamado fica parado em **Aguardando você** até alguém responder. Esta página reúne o que vale fazer **antes** e **durante** a abertura para evitar esse vai e volta.
+
+Para o passo a passo da tela (onde fica, campos, anexos e status), veja [Como abrir um chamado](/plataforma-kruzer/suporte-abertura-de-chamados).
+
+---
+
+## Antes de abrir
+
+<AccordionGroup>
+  <Accordion title="Tente reproduzir o problema" icon="rotate">
+    Repita a ação que deu errado e anote exatamente o que fez. Se o problema acontece só às vezes, anote quando aconteceu e quando não aconteceu: essa diferença costuma ser a melhor pista.
+  </Accordion>
+
+  <Accordion title="Confira se é um problema de acesso" icon="lock">
+    Botões desabilitados, telas vazias ou mensagens de "sem permissão" normalmente são permissões do usuário, não falhas da plataforma. Confira com o administrador da sua conta (veja [Permissões e Papéis](/plataforma-kruzer/iam-permissoes)) antes de abrir o chamado.
+  </Accordion>
+
+  <Accordion title="Verifique se a origem está em uma integração da sua equipe" icon="plug">
+    Se o dado chega à Kruzer por um sistema seu ou de outro fornecedor (ERP, marketplace, plataforma de e-commerce), confira se o envio aconteceu do lado de lá. Se o problema estiver nesse outro sistema, o caminho mais rápido é falar direto com o responsável por ele.
+  </Accordion>
+
+  <Accordion title="Procure um chamado já aberto" icon="magnifying-glass">
+    Use os filtros da lista de chamados (status *Todos*, produto, solicitante) para ver se alguém da sua organização já relatou o mesmo caso. Se já existe um chamado em andamento, acrescente informações nele em vez de abrir outro.
+  </Accordion>
+
+  <Accordion title="Consulte a documentação" icon="book">
+    Para dúvidas de uso, as páginas do [PIM](/pim/visao-geral), do [OMS](/oms/visao-geral) e do [DevTools](/devtools/visao-geral) podem trazer a resposta na hora.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Ao preencher o chamado
+
+### Um assunto por chamado
+
+Cada chamado deve tratar de **um único problema, dúvida ou sugestão**. Dois assuntos no mesmo chamado podem precisar de pessoas diferentes, ter prioridades diferentes e ser resolvidos em momentos diferentes. Se surgiu algo novo durante a conversa, abra outro chamado e cite o código do primeiro.
+
+### Escolha o tipo certo
+
+- **Relatar um problema:** algo que funcionava ou deveria funcionar e não está funcionando.
+- **Tirar uma dúvida:** você quer saber como fazer algo ou como uma funcionalidade se comporta.
+- **Sugerir uma funcionalidade:** algo que a plataforma ainda não faz e que ajudaria a sua operação.
+
+### Escreva um resumo específico
+
+O resumo é o que aparece na lista e o que o suporte lê primeiro. Ele deve dizer **o que** está errado e **onde**.
+
+| Evite | Prefira |
+|---|---|
+| "Erro no sistema" | "Pedidos do canal marketplace não saem do status faturado" |
+| "Urgente!!!" | "Integração de estoque falhando desde 08h em produção" |
+| "Problema no PIM" | "Atualização de preço em massa não aplica para SKUs com variação" |
+
+### Descreva o caso na descrição
+
+Uma boa descrição responde a estas perguntas:
+
+1. **O que você estava fazendo?** O passo a passo até o problema.
+2. **O que você esperava que acontecesse?**
+3. **O que aconteceu de fato?** Inclua a mensagem de erro exatamente como apareceu.
+4. **Desde quando?** Data e hora da primeira ocorrência, com fuso horário (ex.: `14/12, 09h40, horário de Brasília`), e se algo mudou nesse momento (uma configuração, um deploy, uma carga de dados).
+5. **Com que frequência?** Sempre, às vezes, só com certos itens.
+6. **Qual o impacto?** Quantos pedidos, produtos ou usuários são afetados.
+
+E escolha o **Ambiente** certo: *QA* ou *Produção*. A investigação muda bastante de um para o outro.
+
+### Informe os identificadores
+
+Identificadores permitem que o suporte vá direto ao registro certo, sem precisar procurar. Informe os que se aplicam ao seu caso:
+
+| Produto | Exemplos de identificadores úteis |
+|---|---|
+| **OMS** | Código do pedido, canal de venda, status atual e status esperado, SKU envolvido |
+| **PIM** | SKU ou código do produto, categoria, atributo afetado, nome da importação ou do arquivo carregado |
+| **DevTools** | Nome da automação, ID da execução, trigger usado, gateway e rota chamada, tenant, horário da execução |
+| **Todos** | Data e hora com fuso, usuário que fez a ação, mensagem de erro completa |
+
+Prefira copiar e colar os códigos em vez de digitá-los, para evitar erro de digitação.
+
+### Anexe evidências
+
+Prints, trechos de log e arquivos de exemplo ajudam muito, desde que caibam no limite de **5 arquivos somando até 2 MB**. Algumas dicas:
+
+- Mostre a tela inteira no print, com a mensagem de erro e, se possível, a URL ou o nome da tela.
+- Em vez de um log enorme, envie o trecho perto do horário do problema.
+- Para planilhas e arquivos de carga, mande uma amostra com as linhas que dão erro.
+- Salve prints em `png` ou `jpg`; formatos como `webp` não são aceitos.
+
+<Warning>
+  **Nunca coloque senhas, tokens, chaves de API ou segredos** no chamado, nem em prints ou logs anexados. Antes de anexar, apague ou cubra esses valores, assim como dados pessoais de clientes finais (CPF, endereço, dados de cartão) que não sejam necessários para a análise.
+</Warning>
+
+---
+
+## Como escolher a prioridade
+
+A prioridade ajuda o suporte a decidir o que atender primeiro. Use critérios objetivos, pensando no impacto na operação, e não na pressa de quem abre:
+
+| Prioridade | Quando usar | Exemplos |
+|---|---|---|
+| **Urgente** | Produção parada ou vendas impactadas, sem alternativa | Nenhum pedido está sendo integrado; o catálogo não publica para nenhum canal; uma automação crítica parou em produção |
+| **Alta** | Funcionalidade importante com falha em produção, mas a operação continua (com contorno ou parcialmente) | Parte dos pedidos fica presa em um status; a importação falha para um grupo de produtos |
+| **Média** | Falha que atrapalha, mas tem contorno simples ou afeta poucos casos | Um relatório traz um campo errado; um filtro não funciona como esperado |
+| **Baixa** | Dúvidas, ajustes pequenos, sugestões, problemas só em QA sem prazo apertado | Como configurar um recurso; um texto da tela está errado |
+
+<Tip>
+  Se a situação piorar depois da abertura (por exemplo, o que afetava alguns pedidos passou a afetar todos), avise na conversa do chamado.
+</Tip>
+
+---
+
+## Depois de abrir
+
+- **Acompanhe o status.** Quando o chamado estiver em **Aguardando você**, o suporte precisa de algo seu para continuar. Responda pela tela do chamado.
+- **Mantenha a conversa no chamado.** Informações trocadas por outros canais podem se perder; registre tudo no próprio chamado.
+- **Avise se o problema se resolveu sozinho**, para que o suporte possa encerrar o chamado.
+- **Não use um chamado concluído para um assunto novo.** Chamados encerrados não aceitam respostas: abra um novo e cite o código do anterior (ex.: *"relacionado ao KRZR-123"*).
+
+---
+
+## Exemplos
+
+### Chamado bem escrito
+
+- **Produto:** OMS
+- **Tipo de solicitação:** Relatar um problema
+- **Prioridade:** Alta
+- **Ambiente:** Produção
+- **Resumo:** Pedidos do canal marketplace presos no status faturado desde 14/12
+
+**Descrição:**
+
+> Desde 14/12, por volta das 09h40 (horário de Brasília), os pedidos do canal marketplace ficam no status *faturado* e não avançam para *enviado*, mesmo depois de a nota fiscal ser emitida. Os pedidos dos outros canais seguem normais.
+>
+> **Passos:** emitimos a nota fiscal pelo ERP normalmente; o pedido recebe a nota no OMS, mas não muda de status.
+>
+> **Esperado:** o pedido passar para *enviado* depois da coleta.
+>
+> **Exemplos de pedidos:** 1000123, 1000158 e 1000201.
+>
+> **Impacto:** cerca de 40 pedidos até agora. Não houve mudança de configuração do nosso lado nesse período.
+>
+> **Anexos:** print da tela do pedido 1000123 e o trecho do log de integração do ERP no horário.
+
+### Chamado mal escrito
+
+- **Produto:** OMS
+- **Tipo de solicitação:** Relatar um problema
+- **Prioridade:** Urgente
+- **Ambiente:** Produção
+- **Resumo:** Erro nos pedidos
+
+**Descrição:**
+
+> Os pedidos não estão funcionando de novo, favor verificar com urgência. Também queria saber como exportar o relatório de vendas.
+
+**O que falta aqui:**
+
+- O resumo não diz qual erro, em quais pedidos nem desde quando.
+- Não há códigos de pedido, horário nem mensagem de erro, então o suporte vai precisar perguntar tudo antes de começar.
+- "De novo" sugere um caso anterior, mas o código do chamado antigo não foi informado.
+- Mistura um problema e uma dúvida no mesmo chamado.
+- A prioridade **Urgente** não se justifica pelo que foi descrito, e isso atrasa a triagem dos casos realmente urgentes.
+
+---
+
+## Próximos Passos
+
+<CardGroup cols={2}>
+  <Card title="Como abrir um chamado" icon="headset" href="/plataforma-kruzer/suporte-abertura-de-chamados">
+    Onde fica a tela, campos, anexos e status
+  </Card>
+  <Card title="Permissões e Papéis" icon="users-gear" href="/plataforma-kruzer/iam-permissoes">
+    Confira acessos antes de abrir um chamado
+  </Card>
+  <Card title="Visão Geral da Plataforma" icon="circle-nodes" href="/plataforma-kruzer/visao-geral">
+    Como os módulos da Kruzer se relacionam
+  </Card>
+</CardGroup>

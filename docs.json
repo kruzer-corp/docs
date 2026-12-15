@@ -28,6 +28,14 @@
             ]
           },
           {
+            "group": "Suporte",
+            "icon": "headset",
+            "pages": [
+              "plataforma-kruzer/suporte-abertura-de-chamados",
+              "plataforma-kruzer/suporte-boas-praticas"
+            ]
+          },
+          {
             "group": "Assistentes de IA",
             "icon": "robot",
             "pages": [
