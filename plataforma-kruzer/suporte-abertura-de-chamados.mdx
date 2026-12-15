@@ -1,0 +1,136 @@
+---
+title: "Como abrir um chamado"
+description: "Abra e acompanhe chamados com o suporte da Kruzer a partir do PIM, do OMS ou do DevTools"
+icon: "headset"
+---
+
+Quando algo não funciona como esperado, quando você tem uma dúvida de uso ou quer sugerir uma melhoria, o caminho é abrir um **chamado** para o suporte da Kruzer. A tela de chamados é a mesma no **PIM**, no **OMS** e no **DevTools**: você abre, acompanha e conversa com o suporte sem sair da plataforma.
+
+<Tip>
+  Antes de abrir, leia também as [Boas práticas para abrir um chamado](/plataforma-kruzer/suporte-boas-praticas). Um chamado bem descrito costuma ser resolvido mais rápido, porque o time de suporte não precisa voltar a você para pedir informação.
+</Tip>
+
+---
+
+## Onde fica
+
+No topo da tela do PIM, do OMS ou do DevTools há um ícone de ajuda (um balão com um ponto de interrogação). Ele leva à página **Suporte › Chamados**.
+
+### Permissões necessárias
+
+O acesso aos chamados é controlado pelo IAM, no módulo `api-support`, recurso `tickets`:
+
+| O que você quer fazer | Ação necessária |
+|---|---|
+| Ver a lista e o detalhe dos chamados | `read` (leitura) |
+| Abrir um chamado novo e responder ao suporte | `create` (criação) |
+
+- Sem a permissão de **leitura**, o ícone de ajuda aparece desabilitado e, ao passar o mouse, mostra a mensagem *"Você não tem permissão para visualizar os tickets"*.
+- Sem a permissão de **criação**, o botão **Novo chamado** não aparece e, no detalhe do chamado, a tela avisa *"Você não tem permissão para responder chamados."*
+
+Se for o seu caso, peça ao administrador da sua conta para incluir essas permissões no seu papel ou grupo. Veja como isso funciona em [Permissões e Papéis](/plataforma-kruzer/iam-permissoes).
+
+---
+
+## A lista de chamados
+
+A página **Chamados** mostra os chamados da sua organização, com as colunas **Chamado** (o código, por exemplo `KRZR-123`), **Resumo**, **Status**, **Solicitante**, **Aberto em** e **Atualizado em**.
+
+Para encontrar um chamado, use os filtros:
+
+- **Status:** *Abertos*, *Fechados* ou *Todos*.
+- **Produto:** PIM, OMS ou DevTools (aparece quando a sua conta usa mais de um produto).
+- **Código:** o código do chamado, como `KRZR-123`.
+- **Solicitante:** quem abriu o chamado.
+
+O botão **Limpar filtros** volta a lista ao estado inicial. Clique em um chamado para ver o detalhe e a conversa.
+
+---
+
+## Abrir um chamado novo
+
+<Steps>
+  <Step title="Clique em Novo chamado">
+    No canto superior da página **Chamados**, clique em **Novo chamado**. Um painel lateral se abre com o formulário.
+  </Step>
+
+  <Step title="Preencha a Classificação">
+    - **Produto:** PIM, OMS ou DevTools. Já vem preenchido com o produto em que você está, mas pode ser trocado.
+    - **Tipo de solicitação:** *Relatar um problema*, *Sugerir uma funcionalidade* ou *Tirar uma dúvida*.
+    - **Prioridade:** *Baixa*, *Média*, *Alta* ou *Urgente*. Veja [como escolher a prioridade](/plataforma-kruzer/suporte-boas-praticas#como-escolher-a-prioridade).
+    - **Ambiente:** *QA* ou *Produção*, conforme onde o problema acontece.
+    - **Categoria:** o assunto do chamado. As opções dependem do produto escolhido; se você trocar o produto, escolha a categoria de novo.
+  </Step>
+
+  <Step title="Preencha os Detalhes">
+    - **Resumo:** uma frase que identifique o problema (mínimo de 5 caracteres). Ex.: *"Pedido parado no status faturado"*.
+    - **Descrição:** o que aconteceu, o que você esperava e os identificadores envolvidos (mínimo de 10 caracteres).
+    - **Anexos** (opcional): prints, logs ou arquivos que ajudem a entender o caso.
+  </Step>
+
+  <Step title="Clique em Abrir chamado">
+    Ao concluir, a tela mostra *"Chamado aberto"* e leva você direto ao detalhe do chamado criado, já com o código dele.
+  </Step>
+</Steps>
+
+Todos os campos são obrigatórios, exceto os anexos.
+
+### Anexos
+
+<Warning>
+  Você pode enviar **até 5 arquivos**, que juntos somem **no máximo 2 MB**. O limite vale tanto na abertura quanto em cada resposta.
+</Warning>
+
+Os formatos aceitos são: `gif`, `png`, `jpg`, `jpeg`, `txt`, `json`, `pdf`, `zip`, `doc`, `docm`, `docx`, `csv`, `xls` e `xlsx`.
+
+Formatos fora dessa lista (por exemplo, prints salvos em `webp` ou `bmp`) são recusados com a mensagem *"Tipo de arquivo não aceito"*. Nesse caso, salve o print em `png` ou `jpg`. Se o log for grande, compacte em `zip` ou envie só o trecho relevante.
+
+---
+
+## Acompanhar um chamado
+
+O detalhe do chamado mostra:
+
+- **Descrição:** o texto que você escreveu na abertura.
+- **Conversa:** as mensagens trocadas entre você e o suporte. As respostas do suporte aparecem como **Suporte Kruzer**.
+- **Detalhes:** status, tipo, produto, categoria, prioridade, ambiente, o **Analista** responsável (ou *"Ainda não atribuído"*) e, quando houver, um **Chamado vinculado**.
+- **Prazos (SLA):** o tempo restante para a **Primeira resposta** e para a **Resolução**. Quando o prazo passa, aparece *Expirado*.
+- **Anexos:** os arquivos enviados no chamado, que podem ser baixados.
+
+O suporte responde pela própria tela e também por **e-mail**.
+
+### Responder ao suporte
+
+Escreva sua mensagem no campo **Escreva sua resposta...** (mínimo de 5 caracteres), anexe arquivos se precisar e clique em **Enviar**. Os anexos seguem as mesmas regras da abertura.
+
+### Status do chamado
+
+| Status | O que significa |
+|---|---|
+| **Aberto**, **Pendente**, **Na fila** | O chamado foi registrado e aguarda atendimento. |
+| **Aguardando suporte** | A vez é do time de suporte. |
+| **Em andamento** | O suporte está trabalhando no chamado. |
+| **Aguardando você** | O suporte precisa de uma resposta ou informação sua para continuar. |
+| **Bloqueado** | O atendimento está parado no momento; acompanhe a conversa do chamado. |
+| **Concluído** | O chamado foi resolvido. |
+| **Cancelado**, **Duplicado**, **Expirado** | O chamado foi encerrado sem seguir adiante. |
+
+<Note>
+  Chamados **Concluídos**, **Cancelados**, **Duplicados** ou **Expirados** não aceitam novas respostas. Se o problema voltar ou surgir algo novo, abra outro chamado e cite o código do anterior na descrição.
+</Note>
+
+---
+
+## Próximos Passos
+
+<CardGroup cols={2}>
+  <Card title="Boas práticas para abrir um chamado" icon="list-check" href="/plataforma-kruzer/suporte-boas-praticas">
+    O que informar para o suporte resolver mais rápido
+  </Card>
+  <Card title="Permissões e Papéis" icon="users-gear" href="/plataforma-kruzer/iam-permissoes">
+    Como o administrador libera o acesso aos chamados
+  </Card>
+  <Card title="Visão Geral da Plataforma" icon="circle-nodes" href="/plataforma-kruzer/visao-geral">
+    Como os módulos da Kruzer se relacionam
+  </Card>
+</CardGroup>
