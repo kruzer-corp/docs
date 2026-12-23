@@ -111,7 +111,8 @@
                     "group": "Utilitários",
                     "pages": [
                       "devtools/utilitarios/logger",
-                      "devtools/utilitarios/secrets-e-variaveis"
+                      "devtools/utilitarios/secrets-e-variaveis",
+                      "devtools/utilitarios/cache"
                     ]
                   },
                   {
