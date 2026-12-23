@@ -1,0 +1,194 @@
+---
+title: "Cache no Código"
+description: "Guarde o resultado de leituras caras com Cache.getOrSet e reduza chamadas repetidas à origem"
+icon: "bolt"
+---
+
+`Cache.getOrSet` guarda o resultado de uma leitura cara, como uma consulta a uma API ou a um banco. Enquanto o valor está válido, as próximas chamadas o recebem pronto, sem ir à origem.
+
+<Note>
+  Requer um runtime com `@kruzer/idk` **1.6.0 ou superior**. Vale a versão instalada **no runtime**, não a do `package.json` do seu projeto. Veja [Onde funciona](#onde-funciona).
+</Note>
+
+## Uso
+
+```typescript
+import { Cache, RestDataSource } from '@kruzer/idk';
+
+const produto = await Cache.getOrSet(
+  { name: 'produto', key: { sku, loja }, ttl: 300 },
+  async () => {
+    const resposta = await new RestDataSource('catalogo').request('buscar-produto', {
+      params: { sku, loja }
+    });
+    return resposta.data;
+  }
+);
+```
+
+A função só é chamada quando não há valor válido guardado. Devolva apenas os dados de que você precisa (`resposta.data`), não a resposta inteira do conector.
+
+---
+
+## Métodos
+
+### Cache.getOrSet()
+
+```typescript
+Cache.getOrSet<T>(options: CacheOptions, fetch: () => Promise<T> | T): Promise<Cached<T>>
+```
+
+| Opção | Obrigatória | Descrição |
+|-------|-------------|-----------|
+| `name` | Sim | Nome do tipo de dado. Letras, números, `.`, `-` e `_`, até 64 caracteres |
+| `key` | Sim | Objeto com tudo o que muda a resposta. Aceita texto, número e booleano |
+| `ttl` | Não | Validade em segundos, de 1 a 86.400 (24 horas). Padrão: 300 (5 minutos) |
+| `memoryTtl` | Não | Tempo máximo, em segundos, na memória de cada réplica. Padrão: o menor entre `ttl` e 10 |
+| `version` | Não | Versão do formato do dado. Padrão: 1 |
+
+Não existe cache sem prazo: `ttl: 0` lança `TypeError`.
+
+### Cache.delete()
+
+Apaga um valor antes do prazo. Use o mesmo `name`, `key` e `version` da leitura.
+
+```typescript
+Cache.delete(ref: { name: string; key: CacheKey; version?: number }): Promise<boolean>
+```
+
+```typescript
+await Cache.delete({ name: 'produto', key: { sku, loja } });
+```
+
+- Outras réplicas podem servir o valor antigo até o `memoryTtl` vencer (10 segundos por padrão).
+- `false` indica que o cache compartilhado não confirmou a exclusão. Nesse caso, o valor antigo pode durar até o fim do `ttl`.
+
+---
+
+## Como montar a key
+
+<Warning>
+  Coloque na `key` **tudo** o que muda a resposta. Se o preço varia por loja e a loja não está na `key`, uma loja recebe o preço da outra. Se a resposta depende do usuário, inclua o usuário.
+</Warning>
+
+- A ordem dos campos não importa.
+- `1` e `'1'` são chaves diferentes.
+- Um campo `undefined` ou `null` lança `TypeError`, com o nome do campo. Assim, uma loja que chegou vazia não vira uma chave válida.
+- O tenant, o projeto e a branch são separados automaticamente. Não é preciso incluí-los.
+
+---
+
+## O que volta
+
+O valor passa por JSON e volta **somente leitura**, inclusive na primeira chamada. O formato é o mesmo, venha da origem ou do cache.
+
+| Situação | Resultado |
+|----------|-----------|
+| `Date` | Volta como texto (ISO 8601). O tipo de retorno já indica `string` |
+| Alterar o valor devolvido | Lança `TypeError`. Faça uma cópia antes |
+| `null` ou `undefined` | É devolvido, mas não é guardado |
+| Valor acima de 1 MB | É devolvido, mas não é guardado |
+| Valor que contém uma secret sensível lida com `Secrets.get` | É devolvido, mas não é guardado |
+| Valor que não vira JSON (`BigInt`, referência circular) | Lança `TypeError` |
+
+```typescript
+const produto = await Cache.getOrSet({ name: 'produto', key: { sku } }, () => buscarProduto(sku));
+
+const comDesconto = { ...produto, preco: produto.preco * 0.9 }; // cópia: ok
+```
+
+---
+
+## Comportamento
+
+- **Chamadas simultâneas:** na mesma réplica, várias requisições pela mesma chave fazem uma só busca. Quem espera mais de 5 segundos busca por conta própria.
+- **Erro na origem:** chega à sua automação normalmente e não é guardado.
+- **Cache indisponível:** a leitura segue para a origem. O código precisa funcionar sem cache, porque o valor pode vencer ou ser descartado a qualquer momento.
+- **Mudou o formato do dado?** Suba a `version`. Publicar código novo não apaga os valores já guardados.
+
+<Tip>
+  Não use o cache para dados que não podem ficar desatualizados nem por alguns segundos, nem como lugar para guardar informação entre etapas de uma integração.
+</Tip>
+
+---
+
+## Onde funciona
+
+| Onde o código roda | Suporte |
+|--------------------|---------|
+| [API Gateway](/devtools/api-gateway/introducao) (endpoints de arquivo) | Memória da réplica e, quando configurado no ambiente, cache compartilhado entre réplicas |
+| [Consumers](/devtools/plataforma/consumers) | Só a memória do processo |
+| [Triggers](/devtools/plataforma/triggers) | Só dentro da mesma execução |
+| Execução local com a [CLI](/devtools/cli) | Só dentro da mesma execução, ou com um Redis na sua máquina |
+
+### Diferença para a política de Cache
+
+A [política de Cache](/devtools/api-gateway/policies#cache) do API Gateway guarda a **resposta inteira** de um endpoint, por configuração. `Cache.getOrSet` guarda **uma leitura dentro do código**, com a chave que você define. Não use os dois no mesmo endpoint: os prazos se somam, e `Cache.delete` não limpa a resposta guardada pela política.
+
+---
+
+## Testando localmente
+
+Não é preciso configurar nada. Cada `krz run` é um processo novo, então o cache começa vazio e a primeira leitura sempre vai à origem.
+
+| Variável | Efeito |
+|----------|--------|
+| `KRZ_CACHE_DEBUG=true` | Mostra de onde veio cada leitura: `memory`, `store` (Redis), `miss` (origem) ou `off` |
+| `KRZ_CACHE=off` | Não guarda nada. O formato do retorno continua o mesmo |
+| `KRZ_CACHE_REDIS_URL` | Usa um Redis da sua máquina, para o valor durar entre execuções. Só aceita `localhost` |
+
+Para testar com Redis:
+
+```bash
+npm install --save-dev redis
+docker run -d -p 6379:6379 redis:7-alpine
+
+export KRZ_CACHE_REDIS_URL=redis://localhost:6379
+export KRZ_CACHE_DEBUG=true
+```
+
+<Tip>
+  Escreva um teste que chame o endpoint duas vezes, mudando um parâmetro por vez (outra loja, outro usuário). É a forma mais simples de descobrir um campo que faltou na `key`.
+</Tip>
+
+---
+
+## Exemplo em um endpoint
+
+```typescript
+import { Cache, RestDataSource } from '@kruzer/idk';
+
+export default async function run(input: { params: { sku: string }; query: { loja?: string } }) {
+  const { sku } = input.params;
+  const { loja } = input.query;
+  if (!loja) return { status: 400, body: { message: 'informe a loja' } };
+
+  const produto = await Cache.getOrSet({ name: 'produto', key: { sku, loja } }, async () => {
+    const resposta = await new RestDataSource('catalogo').request('buscar-produto', {
+      params: { sku, loja }
+    });
+    return resposta.data;
+  });
+
+  return { status: 200, body: produto };
+}
+```
+
+---
+
+## Próximos Passos
+
+<CardGroup cols={2}>
+  <Card title="Políticas do API Gateway" icon="shield" href="/devtools/api-gateway/policies">
+    Cache de resposta, rate limit e quota por configuração
+  </Card>
+  <Card title="REST API" icon="globe" href="/devtools/integracoes/rest-api">
+    Requisições a APIs externas com o RestDataSource
+  </Card>
+  <Card title="Secrets e Variáveis no Código" icon="code" href="/devtools/utilitarios/secrets-e-variaveis">
+    Leia valores por tenant sem deixá-los no código
+  </Card>
+  <Card title="Logger" icon="scroll" href="/devtools/utilitarios/logger">
+    Logging estruturado para automações
+  </Card>
+</CardGroup>
