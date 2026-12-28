@@ -4,7 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Type
 
-**Mintlify documentation repository** for the Kruzer platform — not application code. All content is `.mdx` files rendered into a public docs site. Deploy is automatic via the Mintlify GitHub App when merging to `main`.
+**Kruzer Docs** serves collections through a web component, an API and an MCP server. Read `README.md` and `collections.yml` before editing. The public site, including the OMS tab, stays on Mintlify until the embed replaces it.
+
+- The OMS pages in `oms/` stay public on Mintlify in this first phase. Do not remove them from `docs.json` or add `oms/` to `.mintignore` before the cutover described in `README.md`.
+- This repo is public: `visibility: private` controls the component, the API and the MCP, not who can read the source on GitHub. Do not add agent instructions, restricted articles, internal hosts or IAM paths here. Pass those addresses through environment variables.
+- Add articles in `content/<collection>/<slug>.md`. Reference a guide from an agent instruction instead of copying its business rules.
+- Use Node.js 22+, `npm ci`, `npm test` and `npm run test:browser` for the platform. The publication command `npm run build` changes the active local version. Only its `public/` output belongs on a CDN.
+- The sections below apply to the Mintlify site.
 
 Public language is **PT-BR**. Keep all new prose in PT-BR (technical terms and product names like `@kruzer/cli`, `@kruzer/idk`, "API Gateway", "Trigger", "Webhook" stay as-is).
 
@@ -31,7 +37,7 @@ mint dev          # http://localhost:3000
 mint update       # update CLI if dev server misbehaves or 404s
 ```
 
-There is no `package.json`, no test suite, no linter, no CI. Validation is visual via `mint dev`.
+Use `mint dev` to check the public pages.
 
 ## Architecture
 

@@ -1,0 +1,24 @@
+{
+  "name": "kruzer-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node apps/publish.mjs",
+    "start": "node apps/api/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "playwright test test/reader.spec.mjs --workers=1 --reporter=line --timeout=15000"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "express": "^5.3.0",
+    "markdown-it": "^15.2.1",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

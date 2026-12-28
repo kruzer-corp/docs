@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Central de ajuda · Kruzer</title>
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 1380px;
+        padding: 0 clamp(16px, 4vw, 74px) 64px;
+        color: #182140;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin: 28px 0 46px;
+      }
+      header img {
+        width: 109px;
+      }
+      header span {
+        font-size: 15px;
+        border-left: 1px solid #d4dbe6;
+        padding-left: 22px;
+        color: #45536c;
+      }
+    </style>
+    <script defer src="./embed.js"></script>
+  </head>
+  <body>
+    <header><img src="./logo.svg" alt="Kruzer" /><span>Central de ajuda</span></header>
+    <main><kruzer-docs collection="suporte"></kruzer-docs></main>
+  </body>
+</html>

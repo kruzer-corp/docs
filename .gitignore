@@ -1,2 +1,7 @@
 ./IDK_DOCUMENTATION.md
 ./CLI_DOCUMENTATION.md
+node_modules/
+.dist/
+.env
+test-results/
+playwright-report/

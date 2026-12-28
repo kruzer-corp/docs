@@ -1,0 +1,9 @@
+content/
+apps/
+packages/
+test/
+.dist/
+node_modules/
+collections.yml
+Dockerfile
+.dockerignore

@@ -1,0 +1,36 @@
+# Somente "public" libera a cópia para a CDN.
+- id: suporte
+  name: Suporte
+  kind: functional
+  visibility: public
+  permission: docs:support
+  articles:
+    - plataforma-kruzer/suporte-abertura-de-chamados.mdx
+    - plataforma-kruzer/suporte-boas-praticas.mdx
+
+- id: oms
+  name: Guias do OMS
+  kind: functional
+  visibility: private
+  permission: oms:documentation
+  articles:
+    - oms/visao-geral.mdx
+    - oms/pedidos.mdx
+    - oms/fulfillment.mdx
+    - oms/trocas-e-devolucoes.mdx
+    - oms/configuracao-base.mdx
+    - oms/precos-promocoes-cupom.mdx
+    - oms/maquina-de-estado.mdx
+    - oms/dom.mdx
+    - oms/transferencia-de-produto.mdx
+    - oms/relatorios-e-dashboards.mdx
+
+- id: oms-tecnica
+  name: Integração com o OMS
+  kind: technical
+  visibility: private
+  permission: oms:documentation-technical
+  articles:
+    - oms/api/visao-geral.mdx
+    - oms/webhooks.mdx
+    - oms/mcp-tokens.mdx
