@@ -7,3 +7,4 @@ node_modules/
 collections.yml
 Dockerfile
 .dockerignore
+CLAUDE.md
