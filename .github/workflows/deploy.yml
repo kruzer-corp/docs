@@ -1,0 +1,44 @@
+# Publica o Kruzer Docs quando uma tag de ambiente é criada.
+#
+# Este workflow só dispara a pipeline central, que valida a tag, gera a imagem e faz o deploy.
+#
+# Como publicar (a tag precisa sair da main, que contém este arquivo):
+#   git fetch origin && git tag dev/<versão> origin/main && git push origin dev/<versão>
+#
+# Secret necessário: IAC_DISPATCH_TOKEN, um token fine-grained só com Actions (read/write)
+# no repositório da pipeline. Não reutilize aqui um token com permissão de escrita em código.
+name: deploy
+
+on:
+  push:
+    tags:
+      - 'dev/**'
+      - 'hml/**'
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disparar a pipeline central
+        env:
+          GH_TOKEN: ${{ secrets.IAC_DISPATCH_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          SOURCE_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [ -n "$GH_TOKEN" ] || { echo "::error::secret IAC_DISPATCH_TOKEN ausente neste repositório."; exit 1; }
+          body=$(jq -n --arg repo "$SOURCE_REPO" --arg tag "$TAG" \
+            '{ref: "main", inputs: {source_repo: $repo, tag: $tag}}')
+          code=$(curl -sS -o "$RUNNER_TEMP/resposta.json" -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/kruzer-corp/iac/actions/workflows/deploy-external.yml/dispatches \
+            -d "$body")
+          case "$code" in
+            200|204) ;;
+            *) echo "::error::o disparo falhou (HTTP $code): $(jq -r '.message // empty' "$RUNNER_TEMP/resposta.json" 2>/dev/null || true)"; exit 1 ;;
+          esac
+          echo "Deploy de \`$TAG\` disparado. O resultado aparece na pipeline central, não aqui." >> "$GITHUB_STEP_SUMMARY"
